@@ -1,0 +1,12 @@
+# Console — jquery-legacy.html (dimuat, cuplikan jQuery)
+[console.log] jQuery versi: 3.7.1
+
+# Console + Network — index.html, seluruh pengujian (urut waktu)
+[network] 200 application/json /data/produk.json
+[network] 200 application/json /data/produk.json
+[network] 200 application/json /data/produk.json
+[network] 200 application/json /data/produk.json
+[network] 200 application/json /data/produk-kosong.json
+[network] 404 text/html /data/tidak-ada.json
+[console.error] Failed to load resource: the server responded with a status of 404 (File not found)
+[network] 200 application/json /data/produk.json

@@ -1,0 +1,49 @@
+OUTPUT ASLI — Chrome, http://localhost:8014 (python3 -m http.server 8014)
+
+A. PEMUATAN AWAL index.html (Console)
+   (kosong — tidak ada error/peringatan)
+A. PEMUATAN AWAL jquery-legacy.html (Console)
+   [console.log] jQuery versi: 3.7.1
+[1] 1.5 Integrasi — Muat halaman
+   state=success | 6 produk berhasil dimuat. | kartu=6 dalam 3 baris (col-md-6 col-xl-4) | daftar-statik tersembunyi=True
+   role=status aria-live=polite
+     Kopi Robusta 250 g — Harga: Rp35.000 · minuman
+     Roti Bakar Cokelat — Harga: Rp18.000 · makanan
+     Teh Melati 100 g — Harga: Rp22.000 · minuman
+     Sambal Bawang Botol — Harga: Rp27.000 · makanan
+     Batik Tulis Motif Pekalongan — Harga: Rp275.000 · kerajinan
+     Madu Hutan 500 ml — Harga: Rp95.000 · kesehatan
+[2] 1.5 Integrasi — Klik 'Lihat detail' (kartu 1)
+   #detail-produk: Kopi Robusta 250 g — Rp35.000 | data-state=pilih
+   Tab+Enter pada 'Lihat detail' (kartu 3): Teh Melati 100 g — Rp22.000
+[3] 1.6 Audit — id, onclick, listener
+   elemen ber-id=11 | id ganda=tidak ada | onclick=0 | style inline berisi=0
+   utilitas Bootstrap: d-flex, flex-wrap, gap-2, row, g-3, my-3, py-4, container, h-100, shadow-sm
+   komponen Bootstrap: btn, card, badge, alert, collapse
+   klik 'Muat ulang' 1x → permintaan produk.json=1, kartu=6 (listener dipasang sekali)
+[+] Komponen Collapse — panel terbuka tanpa JS buatan sendiri: aria-expanded=true
+[+] 2.2 loading — respons ditunda 1,5 dtk
+   state=loading | Memuat produk… | class: status alert alert-info | grid aria-busy=true
+[6] 2.2 empty — Klik Uji data kosong
+   state=empty | Belum ada produk untuk ditampilkan. | class: status alert alert-secondary | aria-live=polite
+   kartu=0 | daftar-statik muncul kembali=True
+[7] 2.2 error — Klik Uji error 404 (data/tidak-ada.json)
+   state=error | Gagal memuat data: HTTP 404 File not found. Periksa koneksi lalu coba lagi. | class: status alert alert-danger
+   aria-live=assertive (assertive) | kartu=0
+[5] 2.2 success — Klik Muat ulang
+   state=success | 6 produk berhasil dimuat. | kartu=6
+[4] 2.1 Dasar — JavaScript dimatikan
+   #daftar-statik terlihat=True | item: ['Kopi Robusta 250 g — Rp35.000', 'Roti Bakar Cokelat — Rp18.000']
+   kartu dari JS=0 (wajar, JS mati) | judul: Galeri Produk UMKM | status: Menunggu data…
+[8] 2.3 Legacy — Muat dengan jQuery
+   status: 6 produk berhasil dimuat (jQuery). | kartu=6
+   klik 'Tandai kartu (klasik)' → kelas kartu 1: card h-100 shadow-sm legacy border-primary shadow
+[9] PENGAYAAN — versi DOM modern (js/tandai-modern.js), halaman dimuat ulang lalu klik 'Tandai kartu (DOM modern)'
+   kelas kartu 1: card h-100 shadow-sm legacy border-primary shadow | hasil identik dengan versi jQuery untuk 6 kartu = True
+[10] Tabel perbandingan di jquery-legacy.html: 6 baris
+     Memilih elemen  |  document.querySelector("#id")  |  $("#id")
+     Menambah kelas  |  el.classList.add("aktif")  |  $el.addClass("aktif")
+     Memasang event  |  el.addEventListener("click", fn)  |  $el.on("click", fn)
+     Mengambil JSON  |  await fetch(url)  |  $.getJSON(url, fn)
+     Menulis teks  |  el.textContent = teks  |  $el.text(teks)
+     Mengosongkan  |  el.replaceChildren()  |  $el.empty()
